@@ -1,0 +1,33 @@
+function formatModuleContent(modules) {
+  return modules
+    .map(module => {
+      const blocks = [];
+
+      // Claims with related claims and reusable texts
+      if (Array.isArray(module.claims)) {
+        module.claims.forEach(claim => {
+          let block = claim.matchText;
+
+          // Related Claims
+          if (Array.isArray(claim.relatedClaims) && claim.relatedClaims.length) {
+            claim.relatedClaims.forEach(relatedClaim => {
+              block += `\n  ${relatedClaim.matchText}`;
+            });
+          }
+
+          // Reusable Texts
+          if (Array.isArray(module.reusableTexts) && module.reusableTexts.length) {
+            module.reusableTexts.forEach(text => {
+              block += `\n    ${text.matchText}`;
+            });
+          }
+
+          blocks.push(block);
+        });
+      }
+
+      return blocks.join("\n\n");
+    })
+    .filter(Boolean)
+    .join("\n\n");
+}
